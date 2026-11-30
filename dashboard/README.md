@@ -37,15 +37,49 @@ Everything needed to rebuild this as a native Power BI report sits in `powerbi/`
 - `powerbi/DAX_measures.md` — all measures, copy-paste ready (sales, share,
   cumulative fleet, implied market, YoY and CAGR, vs-2010 deltas, the
   15m-target pace measures, ranks)
-- `powerbi/QUESTIONS.md` — 14 business questions, each solved with a different
+- `powerbi/QUESTIONS.md` — 19 business questions, each solved with a different
   Power BI visual type (KPI cards, gauge, waterfall, treemap, scatter, map,
   ribbon, matrix…), with the verified answers
+- `powerbi/queries.sql` — 15 real SQL queries over the star-schema CSVs
+  answering the dashboard's business questions, with the actual run
+  outputs in `powerbi/sql_results.md`
+- `powerbi/DATA_DICTIONARY.md` — every table and column of the star schema,
+  with sources, derivations and coverage gaps
 - `powerbi/layout_spec.md` — page-by-page layout in modern end-to-end project
   style: slicer header, KPI row, bookmark metric switching, drill-through
   country page, navigation buttons, exact color palette
 
 On a Windows PC with Power BI Desktop: load the CSVs, set the relationships
 in `model_diagram.md`, paste the DAX, and place the visuals per the layout spec.
+
+## Slicer scope (what follows the controls, what does not)
+
+The country buttons, the focus-year slider and the metric switch steer
+the KPI cards, the trend chart, the country comparison, the YoY growth
+chart and the market-split chart. The trend chart always shows the full
+2010–2025 series by design. Eight panels are fixed comparisons and
+ignore the slicers by design; each one carries a visible label saying
+so: the 15-million target trajectory, the 2025 top-12 share league
+table, the 2022 cross-section scatter, the 2015 vs 2025 slope chart,
+the Germany 2025 waffle, the 10-peer heatmap, the Germany-vs-required-
+path step line and the 2025 Europe tile map. Every panel has a
+statistics line underneath it: live-computed for the slicer-following
+panels (trend slope and R², rank and gap to the leader, best/worst YoY
+growth, total-market and share change) and a static Stat/Takeaway line
+for the fixed panels.
+
+## Behind the dashboard
+
+- `powerbi/queries.sql` + `powerbi/sql_results.md` — the business
+  questions answered in SQL over the star schema
+- `powerbi/DATA_DICTIONARY.md` — the full data dictionary
+- `PIPELINE.md` (repo root) + `src/etl_pipeline.py` — how every
+  derived file is built and validated (`--validate-only` reproduces
+  all nine tables exactly)
+- `notebooks/ev_key_numbers.ipynb` — Python notebook reproducing the
+  key numbers
+- `outputs/EV_KPI_Workbook.xlsx` — KPI workbook (KPIs, Germany yearly,
+  Panel 2025, Phases, Cross-section 2022)
 
 ## Data
 Our World in Data (based on the IEA Global EV Outlook) via `data/ev-sales.csv`
