@@ -26,7 +26,7 @@
 | FactCountryYear | country × year | 159 | Wide table: the 10-country peer panel (2010–2025) with EV sales, EV share and the derived cumulative sales, implied total market and YoY growth |
 | FactIndicator | country × year × indicator | 318 | Long table: the 2 source indicators for the panel |
 | FactCountryYear_Full | country × year | 823 | Wide table for all 64 entities in the OWID extract (2010–2025) |
-| FactIndicator_Full | country × year × indicator | 1,699 | Long table for all 64 entities: EV sales (822 rows) + EV share (816) + the 2022 GDP-per-capita cross-section (59) |
+| FactIndicator_Full | country × year × indicator | 1,699 | Long table for all 64 entities: EV sales (823 rows) + EV share (817) + the 2022 GDP-per-capita cross-section (59) |
 | DimCountry | country | 10 | Germany, France, United Kingdom, Netherlands, Denmark, Norway, Sweden, China, United States, European Union (27) |
 | DimCountry_Full | country | 64 | Every country/aggregate in the OWID extract, flagged Country vs Aggregate (Europe, EU27, Rest of World, World) |
 | DimYear | year | 16 | 2010–2025, with the paper's phase band (Take-off 2010–19 · Boom 2020–22 · Subsidy shock 2023–24 · Rebound 2025) |
