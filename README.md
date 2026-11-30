@@ -59,11 +59,29 @@ throughout, as in the IEA series.
    electric cars on the road by 2030 needs about **2.13 million
    sales per year** — **2.48 times** the record 2025 pace.
 
+## Behind the dashboard
+
+The interactive dashboard (`dashboard/`, also live on the portfolio
+site) answers 19 business questions (see
+`dashboard/powerbi/QUESTIONS.md`), each with a different visual type.
+Its slicers (country buttons, focus-year slider, metric switch) steer
+the KPI cards, the trend chart, the country comparison, the YoY growth
+chart and the market-split chart; eight panels are fixed comparisons
+and carry a visible "Fixed comparison — ignores slicers by design"
+label. Supporting files: `dashboard/powerbi/queries.sql` +
+`sql_results.md` (the questions answered in SQL), `DATA_DICTIONARY.md`
+(the star schema documented), `PIPELINE.md` + `src/etl_pipeline.py`
+(how every derived file is built and validated), `notebooks/
+ev_key_numbers.ipynb` (the key numbers reproduced in Python) and
+`outputs/EV_KPI_Workbook.xlsx` (KPI workbook).
+
 ## Project structure
 
 ```
 germany-electric-vehicle-adoption/
 ├── README.md
+├── README_DE.md              # this README in German
+├── PIPELINE.md               # ETL: source → extract → transform → load
 ├── requirements.txt
 ├── data/
 │   ├── ev-sales.csv            # IEA via OWID: electric cars sold
@@ -74,13 +92,31 @@ germany-electric-vehicle-adoption/
 │   ├── download_data.py        # fetch the three source datasets
 │   ├── analysis.py             # all headline numbers -> outputs/results.json
 │   ├── build_db.py             # build ev.db, run sql/queries.sql
-│   └── figures.py              # 8 figures, 300 dpi -> outputs/figures/
+│   ├── figures.py              # 8 figures, 300 dpi -> outputs/figures/
+│   └── etl_pipeline.py         # rebuild + validate the star-schema CSVs
+├── notebooks/
+│   └── ev_key_numbers.ipynb    # key numbers reproduced in Python
 ├── sql/queries.sql             # 9 documented SQL queries
+├── dashboard/
+│   ├── index.html              # interactive web dashboard
+│   ├── template.html           # dashboard source template
+│   ├── data.json               # dashboard data (embedded on build)
+│   ├── model.html              # Data Model page
+│   └── powerbi/
+│       ├── data/               # star-schema CSVs (2,999 fact rows)
+│       ├── QUESTIONS.md        # 19 business questions, 19 visual types
+│       ├── DAX_measures.md     # copy-paste DAX measures
+│       ├── model_diagram.md    # star-schema diagram
+│       ├── layout_spec.md      # page-by-page layout
+│       ├── queries.sql         # 15 SQL queries over the star schema
+│       ├── sql_results.md      # the query outputs
+│       └── DATA_DICTIONARY.md  # every table and column documented
 ├── outputs/
 │   ├── results.json            # every headline number
 │   ├── germany_yearly.csv      # Germany 2010-2025
 │   ├── regression_2022.csv     # cross-country regression input
 │   ├── sql_results.md          # query results
+│   ├── EV_KPI_Workbook.xlsx    # KPI workbook (5 sheets)
 │   └── figures/fig1_...fig8_...png
 └── paper/
     ├── paper.md                # full paper (single-column source)
@@ -114,9 +150,3 @@ Comparison." Manuscript prepared for journal submission. The paper was
 prepared with AI assistance for data analysis and drafting, under the
 author's direction; all results were computed from the published
 datasets with the code in this repository.
-
-## Citation
-
-Rana, R. (2026). Electric Vehicle Adoption in Germany, 2010–2025: Growth, the Subsidy Shock, and the European Comparison. Zenodo. https://doi.org/10.5281/zenodo.24624469
-
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24624469.svg)](https://doi.org/10.5281/zenodo.24624469)
